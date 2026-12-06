@@ -1,6 +1,6 @@
 {
-  "iosMinVersion": "1.1.9",
-  "androidMinVersion": "1.1.9",
+  "iosMinVersion": "2.0.0",
+  "androidMinVersion": "2.0.0",
   "iosSuggestedVersion": "2.5.3",
   "androidSuggestedVersion": "2.5.3"
 }
