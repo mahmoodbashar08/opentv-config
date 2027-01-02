@@ -1,0 +1,21 @@
+# Opens feature270 on 2 January 2027 at 16:15 UTC, in case the change was not pushed by hand. Removed afterwards.
+name: open
+on:
+  schedule:
+    - cron: '15,22,30,45 16 2 1 *'
+    - cron: '0,30 17 2 1 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [ "$(date -u +%Y%m%d%H%M)" -ge 202701021614 ] || { echo "too early"; jq '.feature270 = true' version.json; exit 0; }
+          jq '.feature270 = true' version.json > new.json && mv new.json version.json
+          git diff --quiet && { echo "already open"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Open feature270" && git push
