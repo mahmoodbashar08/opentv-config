@@ -2,5 +2,6 @@
   "iosMinVersion": "2.0.0",
   "androidMinVersion": "2.0.0",
   "iosSuggestedVersion": "2.8.0",
-  "androidSuggestedVersion": "2.8.0"
+  "androidSuggestedVersion": "2.8.0",
+  "feature270": true
 }
